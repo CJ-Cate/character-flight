@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b88k0g0xto4dp"]
+
+[ext_resource type="Script" uid="uid://0oqwwdtl8rh8" path="res://scripts/movement.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://prh35jb6tjtd" path="res://player/sophia_skin/sophia_skin.tscn" id="2_qqiik"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y74vn"]
+radius = 0.3930664
+height = 1.5858154
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_y74vn"]
+
+[node name="sofia" type="CharacterBody3D" unique_id=1970700643]
+script = ExtResource("1_rkbax")
+
+[node name="SophiaSkin" parent="." unique_id=2027285783 instance=ExtResource("2_qqiik")]
+unique_name_in_owner = true
+
+[node name="simple_wing" type="CSGBox3D" parent="SophiaSkin" unique_id=1673106134]
+transform = Transform3D(4.6680384, 0, 0, 0, 0.4041791, 0, 0, 0, 0.054771975, 1.1266132e-08, 0.7037382, -0.12886953)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1032717354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79316545, 0)
+shape = SubResource("CapsuleShape3D_y74vn")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=398626767]
+unique_name_in_owner = true
+transform = Transform3D(-1, 2.036541e-08, 8.501759e-08, 0, 0.972488, -0.23295318, -8.7422784e-08, -0.23295318, -0.972488, 0, 1.1810784, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1335972583]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("SphereShape3D_y74vn")
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1468093347]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, -1.4210855e-14, -7.1054274e-15, 1.0000002, 0, -1.4210855e-14, 0, 1.0000002, -2.4868996e-13, 0.6643418, 3.996931)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1287904125]
+
+[node name="DebugLabel" type="Label" parent="CanvasLayer" unique_id=759021505]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0

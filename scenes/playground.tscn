@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://c7s80mb0uy5uj"]
+
+[ext_resource type="Script" uid="uid://cgs1hhafgd6jq" path="res://scripts/game.gd" id="1_kddj0"]
+[ext_resource type="Texture2D" uid="uid://c8arnlq67qi7" path="res://assets/textures/grids/Dark/texture_05.png" id="1_qchbg"]
+[ext_resource type="Texture2D" uid="uid://cm5m7nr7dugjd" path="res://assets/textures/grids/Purple/texture_09.png" id="2_mm0a5"]
+[ext_resource type="PackedScene" uid="uid://b88k0g0xto4dp" path="res://player/player.tscn" id="2_qchbg"]
+[ext_resource type="Texture2D" uid="uid://djg8y25y06h5n" path="res://assets/textures/grids/Green/texture_09.png" id="3_o6wi6"]
+[ext_resource type="Texture2D" uid="uid://b58xv1joypxo5" path="res://assets/textures/grids/Orange/texture_09.png" id="5_emj6c"]
+[ext_resource type="Texture2D" uid="uid://78pehu0r5g6w" path="res://assets/textures/grids/Dark/texture_04.png" id="6_emj6c"]
+[ext_resource type="Texture2D" uid="uid://dko2pc0uq6pwf" path="res://assets/textures/grids/Green/texture_01.png" id="6_mrac1"]
+[ext_resource type="Texture2D" uid="uid://hu5rfl6qr2nv" path="res://assets/textures/grids/Red/texture_09.png" id="9_2q4k0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_80nbo"]
+sky_material = SubResource("ProceduralSkyMaterial_mwb40")
+
+[sub_resource type="Environment" id="Environment_e2o6t"]
+background_mode = 2
+sky = SubResource("Sky_80nbo")
+tonemap_mode = 2
+sdfgi_enabled = true
+glow_enabled = true
+fog_density = 0.003
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emj6c"]
+albedo_texture = ExtResource("2_mm0a5")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mrac1"]
+albedo_texture = ExtResource("3_o6wi6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2q4k0"]
+albedo_texture = ExtResource("3_o6wi6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8s1k"]
+albedo_texture = ExtResource("1_qchbg")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm0a5"]
+albedo_texture = ExtResource("5_emj6c")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6wi6"]
+albedo_texture = ExtResource("2_mm0a5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bfhc"]
+albedo_texture = ExtResource("6_mrac1")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rlvb3"]
+albedo_texture = ExtResource("2_mm0a5")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1amm"]
+albedo_texture = ExtResource("6_emj6c")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_osidk"]
+albedo_texture = ExtResource("9_2q4k0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k63md"]
+albedo_texture = ExtResource("6_emj6c")
+uv1_triplanar = true
+
+[node name="level" type="Node" unique_id=449269568]
+script = ExtResource("1_kddj0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=17646242]
+environment = SubResource("Environment_e2o6t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1913573115]
+transform = Transform3D(-0.89955777, 0.3225586, -0.2945365, 0, 0.6743024, 0.73845536, 0.4368018, 0.6642833, -0.60657394, 0, 0, 0)
+shadow_enabled = true
+
+[node name="sofia" parent="." unique_id=1970700643 instance=ExtResource("2_qchbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.856285, 24.153505, 64.28114)
+
+[node name="structures" type="Node" parent="." unique_id=1772800280]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="structures" unique_id=1016524923]
+transform = Transform3D(3.710586, 0, 0, 0, 1, 0, 0, 0, 3.710586, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_emj6c")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="structures/CSGCombiner3D" unique_id=1440321890]
+transform = Transform3D(0.5901503, 0, 0, 0, 3.1802747, 0, 0, 0, 0.47406664, -1.7476616, 4.294264, -0.24292143)
+material_override = SubResource("StandardMaterial3D_mrac1")
+size = Vector3(1, 2.7528076, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="structures/CSGCombiner3D" unique_id=1104652194]
+transform = Transform3D(0.5901503, 0, 0, 0, 3.1802747, 0, 0, 0, 0.47406664, 2.986593, 4.294264, -0.24292143)
+size = Vector3(1, 2.7528076, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="structures/CSGCombiner3D" unique_id=548364503]
+transform = Transform3D(0.1403579, 3.1063123, 0, -0.52382267, 0.8323336, 0, 0, 0, 0.47406664, 0.3918911, 4.8520784, -0.24292143)
+material_override = SubResource("StandardMaterial3D_2q4k0")
+size = Vector3(1, 2.7528076, 1)
+
+[node name="floor" type="CSGBox3D" parent="structures" unique_id=1274242666]
+transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, -0.51500005, 0)
+material_override = SubResource("StandardMaterial3D_q8s1k")
+use_collision = true
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="structures" unique_id=953170077]
+material_override = SubResource("StandardMaterial3D_mm0a5")
+use_collision = true
+
+[node name="big_ramp" type="CSGBox3D" parent="structures/CSGCombiner3D2" unique_id=1269405136]
+transform = Transform3D(0.49881804, -4.5537925, -6.058261, 0.053094238, 6.016811, 0.002014324, 0.481111, -4.420867, 6.27817, -16.077839, 8.123835, -16.130495)
+material_override = SubResource("StandardMaterial3D_o6wi6")
+use_collision = true
+size = Vector3(2.9423828, 2.7528076, 1)
+
+[node name="loopy" type="Node" parent="structures" unique_id=72885486]
+
+[node name="outer" type="CSGCylinder3D" parent="structures/loopy" unique_id=117198603]
+transform = Transform3D(24.721004, 0.5688777, 0, 7.474546e-07, -3.5949213e-08, 30.058777, 17.099768, -0.82242215, -1.3139108e-06, 49.88385, -0.8016204, -73.30631)
+material_override = SubResource("StandardMaterial3D_2bfhc")
+use_collision = true
+radius = 2.8554688
+height = 26.675781
+sides = 32
+
+[node name="inner removed" type="CSGCylinder3D" parent="structures/loopy/outer" unique_id=1646136839]
+transform = Transform3D(0.99999994, 0, 0, 9.536743e-07, 1.164735, -1.1368684e-13, 0, 0, 0.9999999, 0, 0, 0)
+operation = 2
+radius = 2.6123047
+height = 26.675781
+sides = 16
+
+[node name="loopy2" type="Node" parent="structures" unique_id=1942975063]
+
+[node name="outer" type="CSGCylinder3D" parent="structures/loopy2" unique_id=676099157]
+transform = Transform3D(28.952337, 0.26881897, 0, 3.5320414e-07, -4.2102407e-08, 30.058777, 8.080369, -0.96319073, -1.3139108e-06, -139.70494, -0.80160844, 200.78076)
+material_override = SubResource("StandardMaterial3D_rlvb3")
+use_collision = true
+radius = 2.8554688
+height = 26.675781
+sides = 32
+
+[node name="inner removed" type="CSGCylinder3D" parent="structures/loopy2/outer" unique_id=985052746]
+transform = Transform3D(0.99999994, 0, 0, 9.536743e-07, 1.164735, -1.1368684e-13, 0, 0, 0.9999999, 0, 0, 0)
+operation = 2
+radius = 2.6123047
+height = 26.675781
+sides = 16
+
+[node name="tunnel" type="Node" parent="structures" unique_id=276840770]
+
+[node name="outer" type="CSGCylinder3D" parent="structures/tunnel" unique_id=135344463]
+transform = Transform3D(-0.5603316, 3.4446461, 0, 1.534972e-07, 2.4025834e-08, 4.4788904, 3.5116065, 0.54964674, -1.9577851e-07, -104.33693, -0.9962005, 2.481598)
+material_override = SubResource("StandardMaterial3D_x1amm")
+use_collision = true
+radius = 2.8554688
+height = 26.675781
+sides = 32
+
+[node name="inner removed" type="CSGCylinder3D" parent="structures/tunnel/outer" unique_id=431020084]
+transform = Transform3D(0.99999994, 0, 0, 9.536743e-07, 1.164735, -1.1368684e-13, 0, 0, 0.9999999, 0, 0, 0)
+operation = 2
+radius = 2.6123047
+height = 26.675781
+sides = 16
+
+[node name="cliff" type="Node" parent="structures" unique_id=1513419251]
+
+[node name="cliff" type="CSGBox3D" parent="structures/cliff" unique_id=1213842909]
+transform = Transform3D(0.9428394, 0, 0.33324742, 0, 2.5503223, 0, -0.33324742, 0, 0.9428394, 51.73865, 15.196833, 76.33252)
+material_override = SubResource("StandardMaterial3D_osidk")
+use_collision = true
+size = Vector3(21.849487, 7, 29.705688)
+
+[node name="cutout" type="CSGBox3D" parent="structures/cliff/cliff" unique_id=1800424928]
+transform = Transform3D(1.163419, 5.2764193e-09, -5.9604645e-08, 0, 0.573201, -0.19566916, 0, 0.10163824, 1.1034994, 0.13324952, -2.5005744, 1.4332681)
+material_override = SubResource("StandardMaterial3D_osidk")
+operation = 2
+size = Vector3(21.849487, 7, 30.634949)
+
+[node name="tunnel2" type="Node" parent="structures" unique_id=1227412908]
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="structures/tunnel2" unique_id=1322149130]
+transform = Transform3D(-5.9040974e-07, -249.92247, 0.36164537, 13.507, -1.0924458e-05, 1.580802e-08, 8.881784e-16, 6.2258186, 14.517497, -103.15565, -1.1279866e-13, 38.50447)
+material_override = SubResource("StandardMaterial3D_k63md")
+inner_radius = 0.6049432
+outer_radius = 0.94496995
+sides = 12
